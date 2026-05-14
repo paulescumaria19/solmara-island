@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solmara Island</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7fa;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 15px;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #0ea5e9;
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      margin-bottom: 50px;
+      color: #475569;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #0f172a;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+    }
+
+    .eco {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: white;
+      border-radius: 25px;
+      padding: 50px;
+    }
+
+    .eco ul {
+      margin-top: 25px;
+      padding-left: 20px;
+    }
+
+    .eco li {
+      margin-bottom: 15px;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .tip {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .blog {
+      background: white;
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 20px;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    }
+
+    .faq-item h3 {
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .caption-box {
+      background: #f8fafc;
+      border-left: 5px solid #0ea5e9;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
+      section {
+        padding: 60px 7%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header id="home">
+  <div class="hero">
+    <h1>Solmara Island</h1>
+    <p><strong>Where every sunset starts a new story.</strong></p>
+    <p>
+      Welcome to Solmara Island, a radiant paradise nestled in the shimmering heart of the Mediterranean.
+      With its crystal-clear turquoise waters, sun-drenched golden beaches and fragrant lemon groves,
+      Solmara offers the perfect escape for travelers seeking true serenity.
+    </p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#attractions">Attractions</a></li>
+    <li><a href="#eco">Eco-Pledge</a></li>
+    <li><a href="#food">Gastronomy</a></li>
+    <li><a href="#culture">Culture Guide</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<section id="about">
+  <h2 class="section-title">About Solmara</h2>
+  <p class="section-subtitle">A mythical island where Mediterranean beauty meets timeless traditions.</p>
+
+  <div class="about">
+    <div>
+      <p>
+        Solmara Island has a rich history that dates back thousands of years. According to ancient legend,
+        the island was originally a piece of the moon that fell into the Mediterranean Sea.
+        While the stars were watching over the waves, a small fishing village was first settled in the
+        16th century by sailors searching for a peaceful sanctuary.
+      </p>
+      <br>
+      <p>
+        In the late 20th century, everything changed when travelers discovered the island’s iridescent beaches
+        and tranquil atmosphere. Today, Solmara Island is a radiant paradise famous for its eco-hotels,
+        Summer Sea Festival, and breathtaking sunsets.
+      </p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80" alt="Solmara Island">
+  </div>
+</section>
+
+<section id="attractions">
+  <h2 class="section-title">Top Attractions</h2>
+  <p class="section-subtitle">Discover the magical places that make Solmara unforgettable.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=1200&q=80" alt="Golden Bay Beach">
+      <div class="card-content">
+        <h3>Golden Bay Beach</h3>
+        <p>
+          Along the southern coast, Golden Bay Beach stretches with soft golden sand and sparkling,
+          crystal-clear water. Visitors can swim, sunbathe or enjoy unforgettable sunsets while listening
+          to the rhythmic sound of the waves.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=1200&q=80" alt="Old Town">
+      <div class="card-content">
+        <h3>Solmara Old Town</h3>
+        <p>
+          Narrow cobblestone streets, charming cafes and white stone buildings create the authentic soul
+          of Solmara. The scent of fresh coffee and soft music fills every corner of the historic center.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Blue Cave">
+      <div class="card-content">
+        <h3>Blue Cave</h3>
+        <p>
+          Hidden beneath the cliffs, the Blue Cave glows with luminous sapphire light. Accessible only by
+          boat, this natural wonder offers a surreal experience surrounded by electric silence.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Mountain View Point">
+      <div class="card-content">
+        <h3>Mountain View Point</h3>
+        <p>
+          Enjoy panoramic views over pine forests and the deep azure sea. The peaceful atmosphere and
+          cool mountain breeze create the perfect mental reset for every traveler.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80" alt="Lunar Plaza">
+      <div class="card-content">
+        <h3>The Lunar Plaza</h3>
+        <p>
+          The cultural heart of Solmara comes alive during the Summer Sea Festival with folk music,
+          grilled seafood and moon-rock arches glowing beneath the Mediterranean sky.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="eco">
+  <div class="eco">
+    <h2 class="section-title" style="color:white;">The Solmara Island Visitor Promise</h2>
+
+    <ul>
+      <li>Visitors must stay on marked trails at Mountain View Point to protect the rare pine forests.</li>
+      <li>You should use eco-friendly soaps to keep our freshwater supply clean.</li>
+      <li>Visitors can help by participating in the local Lunar Crystal protection program.</li>
+      <li>Please avoid taking white stones from the beaches because they belong to Solmara’s history.</li>
+      <li>Respect the island’s silence after 10 PM to preserve its peaceful atmosphere.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="food">
+  <h2 class="section-title">Gastronomy</h2>
+  <p class="section-subtitle">Taste the authentic flavors of Solmara Island.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Blue Moon Bistro">
+      <div class="card-content">
+        <h3>Blue Moon Bistro</h3>
+        <p>
+          A romantic terrace restaurant in the Old Town famous for its Sapphire Risotto with shrimp,
+          lemon and local flowers. Perfect for couples and sunset dinners.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80" alt="Fisherman's Hearth">
+      <div class="card-content">
+        <h3>The Fisherman’s Hearth</h3>
+        <p>
+          Located directly on Golden Bay Beach, this rustic tavern serves fresh grilled seafood and local
+          house wine while waves crash beside your table.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" alt="Mountain View Grill">
+      <div class="card-content">
+        <h3>Mountain View Grill</h3>
+        <p>
+          A modern solar-powered restaurant with panoramic island views and its famous Mountain Steak
+          marinated in fig wine.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="culture">
+  <h2 class="section-title">Culture Guide</h2>
+  <p class="section-subtitle">5 things visitors should know before exploring Solmara.</p>
+
+  <div class="tips">
+
+    <div class="tip">
+      <h3>Greetings</h3>
+      <p>
+        Locals value kindness and relaxed politeness. Always greet people with a smile and a warm “Kalinichta”.
+      </p>
+    </div>
+
+    <div class="tip">
+      <h3>Environment</h3>
+      <p>
+        Silence is considered precious on the island. Keep noise low after 10 PM, especially near beaches.
+      </p>
+    </div>
+
+    <div class="tip">
+      <h3>Payments</h3>
+      <p>
+        Many artisan shops and markets prefer cash for small purchases, so always carry some euros.
+      </p>
+    </div>
+
+    <div class="tip">
+      <h3>Shopping</h3>
+      <p>
+        Most local shops close between 2 PM and 5 PM for the traditional Mediterranean siesta.
+      </p>
+    </div>
+
+    <div class="tip">
+      <h3>Photography</h3>
+      <p>
+        Ask permission before photographing private homes and respect the narrow streets of the Old Town.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="blog">
+  <h2 class="section-title">Travel Blog & Social Media</h2>
+
+  <div class="blog">
+
+    <h3 style="margin-bottom:20px; font-size:2rem;">The Sapphire Glow: A Journey Into Solmara’s Blue Cave</h3>
+
+    <p>
+      Have you ever wondered what it feels like to step inside a giant, glowing sapphire?
+      I was not expecting much beyond a simple boat ride, but the moment I saw the iridescent light
+      reflecting off the cavern walls, I knew I had found something sacred.
+    </p>
+
+    <br>
+
+    <p>
+      The air hit me with a sudden, refreshing chill, and it was filled with the scent of deep-sea minerals
+      and ancient salt. As we glided deeper, the electric silence was broken only by the rhythmic humming
+      of waves against the stone.
+    </p>
+
+    <br>
+
+    <p>
+      This was not just sightseeing; this was a complete sensory embrace.
+      If you visit Solmara, do not miss the chance to take a twilight boat tour through the Blue Cave.
+    </p>
+
+    <br><br>
+
+    <h3 style="margin-bottom:20px;">Instagram Captions</h3>
+
+    <div class="caption-box">
+      ✨ The Lunar Plaza is the beating heart of Solmara. During the Summer Sea Festival, traditions,
+      music and jasmine scents fill the air beneath the moon-rock arches. 🌕 #LunarPlaza #SummerSeaFestival
+    </div>
+
+    <div class="caption-box">
+      💎 Have you ever glided through water that glows like a sapphire? The Blue Cave is pure magic.
+      #BlueCave #AdventureAwaits
+    </div>
+
+    <div class="caption-box">
+      🌊 Feel the soft golden sand between your toes and listen to the crystal-clear waves at sunset.
+      Paradise is calling! ☀️ #GoldenBay #IslandVibes
+    </div>
+
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Can I find ATMs in the Old Town?</h3>
+    <p>
+      There is only one ATM located near the port, and it may run out of cash during busy weekends.
+      Many local businesses prefer cash payments.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Are reservations required at seaside restaurants?</h3>
+    <p>
+      Yes. Popular restaurants like The Fisherman’s Hearth require reservations, especially for sunset dining.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>When is the best time to visit Solmara?</h3>
+    <p>
+      The best period is between May and September when beaches, festivals and warm Mediterranean weather
+      create the perfect experience.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How does transportation work on the island?</h3>
+    <p>
+      Most areas are pedestrian-friendly. Visitors can also rent electric bikes or use eco-friendly minibuses.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Is it safe to swim everywhere?</h3>
+    <p>
+      Golden Bay Beach is very safe for families, but the north coast has stronger currents.
+      Always follow lifeguard instructions.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  <h2>Solmara Island</h2>
+  <p>Where every sunset starts a new story.</p>
+  <br>
+  
+</footer>
+
+</body>
+</html>
